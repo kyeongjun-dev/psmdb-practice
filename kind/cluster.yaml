@@ -1,0 +1,27 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+  image: kindest/node:v1.32.8
+  # port forward 27017 on the host to 27017 on this node
+  extraPortMappings:
+  - containerPort: 27017
+    hostPort: 27017
+    # optional: set the bind address on the host
+    # 0.0.0.0 is the current default
+    listenAddress: "0.0.0.0"
+    # optional: set the protocol to one of TCP, UDP, SCTP.
+    # TCP is the default
+    protocol: TCP
+- role: worker
+  image: kindest/node:v1.32.8
+  labels:
+    topology.kubernetes.io/zone: ap-northeast-2a
+- role: worker
+  image: kindest/node:v1.32.8
+  labels:
+    topology.kubernetes.io/zone: ap-northeast-2b
+- role: worker
+  image: kindest/node:v1.32.8
+  labels:
+    topology.kubernetes.io/zone: ap-northeast-2c
